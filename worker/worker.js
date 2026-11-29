@@ -112,7 +112,7 @@ export default {
         const payload = await buildPayload();
         const response = json(payload, 200, {
           ...headers,
-          'Cache-Control': 'public, max-age=180, s-maxage=180',
+          'Cache-Control': 'public, max-age=120, s-maxage=120',
         });
         if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(cacheKey, response.clone()));
         return response;

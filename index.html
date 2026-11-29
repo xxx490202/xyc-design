@@ -17,9 +17,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/line/illu-mountains-wide.webp" fetchpriority="high">
-<link rel="stylesheet" href="site.css?v=20261123X">
+<link rel="stylesheet" href="site.css?v=20261129d">
 </head>
-<body data-title-en="xyc design — designer &amp; AI engineer" data-title-zh="xyc design — 设计师与 AI 工程师">
+<body class="page-home" data-title-en="xyc design — designer &amp; AI engineer" data-title-zh="xyc design — 设计师与 AI 工程师">
 
 <header class="nav" id="siteNav">
   <div class="container nav-inner">
@@ -167,6 +167,7 @@
 </header>
 
 <main>
+  <canvas class="hero-liquid" data-liquid-ascii data-fill-to=".roles" aria-hidden="true"></canvas>
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="hero-stage">
@@ -560,6 +561,7 @@
   </div>
 </footer>
 
+<script src="liquid-ascii.js?v=20261129b" defer></script>
 <script src="site.js?v=20261123X"></script>
 </body>
 </html>

@@ -43,6 +43,7 @@
   /* the bundled snapshot is kept intact so "Use snapshot" can go back */
   var SNAPSHOT = JSON.parse(JSON.stringify(DATA));
   var LIVE_KEY = 'xyc-monitor-live';
+  var LIVE_REFRESH_MS = 120 * 1000;
   var live = { url: '', enabled: false, loading: false, error: '', last: 0 };
 
   function readLiveUrl() {
@@ -933,8 +934,8 @@
       if (live.loading) status.textContent = t('Contacting the proxy…', '正在请求代理…');
       else if (live.error) status.textContent = t('Proxy error', '代理出错') + ': ' + live.error;
       else if (live.enabled) status.textContent = t(
-        'Live endpoint saved. “Start monitoring” fetches it; clear the field to return to the snapshot.',
-        '实时接口已保存；点「开始监测」会请求它。清空输入并保存即可回到快照。');
+        'Live · auto-refresh every 2 min. Last update ' + (live.last ? fmtStamp(live.last) : '—'),
+        '实时 · 每 2 分钟自动刷新。上次更新 ' + (live.last ? fmtStamp(live.last) : '—'));
       else status.textContent = t(
         'Snapshot mode. Paste a Worker or Node URL to go live.',
         '快照模式。粘贴 Worker 或 Node 地址即可切到实时。');
@@ -1255,4 +1256,12 @@
   if (live.enabled) {
     window.setTimeout(function () { fetchLive(); }, 700);
   }
+  window.setInterval(function () {
+    if (!live.enabled || live.loading || state.scanning || document.hidden) return;
+    fetchLive();
+  }, LIVE_REFRESH_MS);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden || !live.enabled || live.loading) return;
+    if (Date.now() - (live.last || 0) > LIVE_REFRESH_MS) fetchLive();
+  });
 })();

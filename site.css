@@ -411,6 +411,26 @@ body {
   padding: 0 0 clamp(6px, 1.4vh, 16px);
   text-align: center;
 }
+/* liquid ASCII field behind the hero copy; ink follows --ink */
+.page-home main { position: relative; isolation: isolate; }
+.hero-liquid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 1400px; /* fitted to the roles divider by liquid-ascii.js */
+  color: var(--ink);
+  opacity: 0.34;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 calc(100% - 150px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 calc(100% - 150px), transparent 100%);
+}
+[data-theme="dark"] .hero-liquid { opacity: 0.46; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-liquid { opacity: 0.28; }
+}
 .hero-stage {
   position: relative;
   overflow: hidden;
@@ -779,7 +799,36 @@ a.work-card:hover .work-link svg { transform: translateX(3px); }
 /* ============================================================
    CASE STUDY
    ============================================================ */
-.case-hero { padding: 56px 0 0; text-align: center; }
+.case-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 56px 0 0;
+  text-align: center;
+}
+/* circuit-flash field behind the case hero */
+.case-flash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  pointer-events: none;
+}
+/* the component's root relies on Tailwind sizing classes; provide them here */
+.case-flash > div,
+.case-flash > div > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.case-flash canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .case-back {
   display: inline-flex;
   align-items: center;
@@ -793,6 +842,117 @@ a.work-card:hover .work-link svg { transform: translateX(3px); }
 .case-back:hover { color: var(--red-deep); }
 .case-back svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.8; }
 .case-hero .eyebrow { margin-bottom: 18px; }
+/* pin-screen board inside extension heroes */
+.pin-hero {
+  max-width: 980px;
+  margin: clamp(14px, 2vw, 22px) auto clamp(18px, 2.6vw, 30px);
+}
+/* grain-mass silk behind a hero */
+.grain-mass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  pointer-events: none;
+  opacity: 0.72;
+  -webkit-mask-image: linear-gradient(100deg, transparent 4%, rgba(0, 0, 0, 0.18) 34%, #000 78%);
+  mask-image: linear-gradient(100deg, transparent 4%, rgba(0, 0, 0, 0.18) 34%, #000 78%);
+}
+.grain-mass > div,
+.grain-mass > div > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.grain-mass canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* signal-map dotted world behind a hero */
+.signal-map-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  pointer-events: none;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(100deg, transparent 2%, rgba(0, 0, 0, 0.15) 30%, #000 76%);
+  mask-image: linear-gradient(100deg, transparent 2%, rgba(0, 0, 0, 0.15) 30%, #000 76%);
+}
+.signal-map-bg > div {
+  position: absolute;
+  inset: 0;
+}
+.signal-map-bg > div > div {
+  width: 100%;
+}
+/* spectral tiles behind a hero */
+.spectral-tiles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  pointer-events: none;
+  opacity: 0.85;
+  -webkit-mask-image: radial-gradient(ellipse 58% 52% at 50% 40%, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.3) 46%, #000 80%);
+  mask-image: radial-gradient(ellipse 58% 52% at 50% 40%, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.3) 46%, #000 80%);
+}
+.spectral-tiles > div,
+.spectral-tiles > div > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.spectral-tiles canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* retro lines behind a hero */
+body:has(.retro-lines-bg) main {
+  position: relative;
+  isolation: isolate;
+}
+.retro-lines-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 600px;
+  z-index: -1;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(100deg, transparent 2%, rgba(0, 0, 0, 0.2) 34%, #000 80%);
+  mask-image: linear-gradient(100deg, transparent 2%, rgba(0, 0, 0, 0.2) 34%, #000 80%);
+}
+.retro-lines-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent calc(100% - 150px), var(--paper) 100%);
+}
+.retro-lines-bg > div,
+.retro-lines-bg > div > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.retro-lines-bg canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .case-title {
   font-family: var(--serif);
   font-weight: 400;
@@ -1044,10 +1204,24 @@ a.work-card:hover .work-link svg { transform: translateX(3px); }
 
 /* next */
 .case-next {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   margin-top: 112px;
   padding: 88px 0;
   border-top: 1px solid var(--line);
   text-align: center;
+}
+/* twinkling square field behind the closing CTA; ink follows --ink */
+.case-next .blink-squares {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  pointer-events: none;
 }
 .case-next .eyebrow { margin-bottom: 16px; }
 .case-next h2 {
@@ -2439,7 +2613,44 @@ button.btn { font: inherit; cursor: pointer; }
 /* ============================================================
    ARCHIVE — the linked works page
    ============================================================ */
-.archive-hero { padding: clamp(44px, 6vw, 76px) 0 0; }
+.archive-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(44px, 6vw, 76px) 0 0;
+}
+/* dotted-waves field behind the archive hero */
+body:has(.dotted-waves) main {
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
+}
+body:has(.dotted-waves) .footer {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+}
+.dotted-waves {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  pointer-events: none;
+}
+.dotted-waves > div,
+.dotted-waves > div > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dotted-waves canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .archive-hero .display {
   font-size: clamp(38px, 5.6vw, 76px);
   max-width: 21ch;
